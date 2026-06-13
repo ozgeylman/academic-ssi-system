@@ -32,8 +32,8 @@ else
 fi
 
 # Blockchain bağımlılıkları
-if [ ! -d "blockchain/node_modules" ]; then
-    echo "[2/4] Installing blockchain dependencies..."
+if [ ! -x "blockchain/node_modules/.bin/hardhat" ]; then
+    echo "[2/4] Installing or repairing blockchain dependencies..."
     cd blockchain
     npm install
     cd ..
@@ -42,8 +42,8 @@ else
 fi
 
 # Server bağımlılıkları
-if [ ! -d "server/node_modules" ]; then
-    echo "[3/4] Installing server dependencies..."
+if [ ! -d "server/node_modules/express" ]; then
+    echo "[3/4] Installing or repairing server dependencies..."
     cd server
     npm install
     cd ..
@@ -52,8 +52,8 @@ else
 fi
 
 # Client bağımlılıkları
-if [ ! -d "client/node_modules" ]; then
-    echo "[4/4] Installing client dependencies..."
+if [ ! -x "client/node_modules/.bin/react-scripts" ]; then
+    echo "[4/4] Installing or repairing client dependencies..."
     cd client
     npm install
     cd ..

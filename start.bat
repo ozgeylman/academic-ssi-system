@@ -19,26 +19,18 @@ if errorlevel 1 (
     exit /b 1
 )
 
-where ipfs >nul 2>nul
+netstat -ano | findstr ":5001" >nul 2>nul
 if errorlevel 1 (
-    echo Warning: IPFS not found in PATH.
-    echo Please ensure IPFS daemon is running separately:
-    echo   ipfs daemon
-    echo.
+    echo [*] Starting local IPFS Kubo daemon...
+    start "IPFS Kubo Daemon" powershell -ExecutionPolicy Bypass -File "%cd%\tools\start-ipfs-daemon.ps1"
+    timeout /t 8 /nobreak
 ) else (
-    netstat -ano | findstr ":5001" >nul 2>nul
-    if errorlevel 1 (
-        echo [*] Starting IPFS Kubo daemon...
-        start "IPFS Kubo Daemon" cmd /k "ipfs daemon"
-        timeout /t 5 /nobreak
-    ) else (
-        echo [*] IPFS Kubo API appears to be running on port 5001
-    )
+    echo [*] IPFS Kubo API appears to be running on port 5001
 )
 
 REM Klasörleri kontrol et
-if not exist "blockchain\node_modules" (
-    echo [2/4] Installing blockchain dependencies...
+if not exist "blockchain\node_modules\.bin\hardhat.cmd" (
+    echo [2/4] Installing or repairing blockchain dependencies...
     cd blockchain
     call npm install --legacy-peer-deps
     cd ..
@@ -46,8 +38,8 @@ if not exist "blockchain\node_modules" (
     echo [2/4] Blockchain dependencies already installed
 )
 
-if not exist "server\node_modules" (
-    echo [3/4] Installing server dependencies...
+if not exist "server\node_modules\express" (
+    echo [3/4] Installing or repairing server dependencies...
     cd server
     call npm install
     cd ..
@@ -55,8 +47,8 @@ if not exist "server\node_modules" (
     echo [3/4] Server dependencies already installed
 )
 
-if not exist "client\node_modules" (
-    echo [4/4] Installing client dependencies...
+if not exist "client\node_modules\.bin\react-scripts.cmd" (
+    echo [4/4] Installing or repairing client dependencies...
     cd client
     call npm install
     cd ..
