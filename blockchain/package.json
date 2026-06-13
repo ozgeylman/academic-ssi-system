@@ -1,0 +1,19 @@
+{
+  "name": "academic-ssi-blockchain",
+  "version": "1.0.0",
+  "description": "Blockchain layer for Academic SSI System",
+  "main": "hardhat.config.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "node": "hardhat node",
+    "test": "hardhat test"
+  },
+  "dependencies": {
+    "hardhat": "^2.18.0",
+    "ethers": "^6.0.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.0"
+  }
+}

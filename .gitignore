@@ -1,0 +1,34 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.cache/
+cache/
+hardhat/
+artifacts/
+client/build/
+server/node_modules/
+client/node_modules/
+blockchain/node_modules/
+blockchain/artifacts/
+blockchain/cache/
+.next/
+out/
+
+# Local runtime output
+logs/
+screenshots/
+tools/*.log
+tools/ipfs-repo/
+tools/kubo_v*/
+tools/*.zip
+
+# Generated local state
+server/data/local_db.json
+server/data/deployment.json
